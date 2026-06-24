@@ -102,7 +102,6 @@ void BitcoinExchange::loadDatabase(const std::string& filename)
 
         _rates[date] = rateValue;
     }
-
     std::cout << "Database loaded: " << _rates.size() << " entries" << std::endl;
 }
 
