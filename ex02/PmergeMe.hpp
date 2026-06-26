@@ -1,12 +1,12 @@
-#ifndef PMERGEME
-#define PMERGEME
+#ifndef PMERGEME_HPP
+#define PMERGEME_HPP
 
 #include <vector>
 #include <deque>
 
 class PmergeMe
 {
-public :
+public:
     PmergeMe();
     PmergeMe(const PmergeMe& copy);
     PmergeMe& operator=(const PmergeMe& copy);
@@ -15,7 +15,7 @@ public :
     void run(int ac, char **av);
    
 
-private :
+private:
     std::vector<int> _vectorInput;
     std::deque<int> _dequeInput;
 

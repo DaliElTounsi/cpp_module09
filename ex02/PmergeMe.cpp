@@ -5,6 +5,7 @@
 #include <deque>
 #include <climits>
 #include <string>
+#include <stdexcept>
 
 #include "PmergeMe.hpp"
 
@@ -29,14 +30,17 @@ PmergeMe& PmergeMe::operator=(const PmergeMe& copy)
 PmergeMe::~PmergeMe() {}
 
 
-void run(int ac, char **av);
+void PmergeMe::run(int ac, char **av)
+{
+    parseArguments(ac, av);
+    printBefore();
+    debugSplitVector();
+}
+
 void PmergeMe::parseArguments(int ac, char **av)
 {
     if (ac < 2)
-    {
-        std::cerr << "Error" << std::endl;
-        return ;
-    }
+        throw std::runtime_error("Error");
     int i = 1;
     
     while (i < ac)
@@ -45,19 +49,13 @@ void PmergeMe::parseArguments(int ac, char **av)
         arg = av[i];
 
         if (arg.empty())
-        {
-            std::cerr << "Error" << std::endl;
-            return ;
-        }
+           throw std::runtime_error("Error");
 
         std::string::size_type j = 0;
         while (j < arg.size())
         {
             if (!std::isdigit(arg[j]))
-            {
-                std::cerr << "Error" << std::endl;
-                return 1;
-            }
+                throw std::runtime_error("Error");
             j++;
         }
 
@@ -68,22 +66,13 @@ void PmergeMe::parseArguments(int ac, char **av)
         fluValue >> argValue;
 
          if (fluValue.fail())
-        {
-            std::cerr << "Error" << std::endl;
-            return ;
-        }
+            throw std::runtime_error("Error");
 
         if (argValue > INT_MAX)
-        {
-            std::cerr << "Error" << std::endl;
-            return ;
-        }
+            throw std::runtime_error("Error");
 
         if (argValue <= 0)
-        {
-            std::cerr << "Error" << std::endl;
-            return ;
-        }
+            throw std::runtime_error("Error");
 
 
         _vectorInput.push_back(static_cast<int>(argValue));
@@ -93,12 +82,9 @@ void PmergeMe::parseArguments(int ac, char **av)
 }
 void PmergeMe::printBefore() const
 {
-    std::vector<int> mainChain;
-    std::vector<int> pending;
-    int oddValue = 0;
-    bool hasOdd = false;
-    std::vector<int>::iterator it_mainChain;
-    std::vector<int>::iterator it_pending;
+    
+    std::vector<int>::const_iterator it_mainChain;
+    std::vector<int>::const_iterator it_pending;
 
     std::cout << "------------maiChain--------------" << std::endl;
     for (it_mainChain = mainChain.begin(); it_mainChain != mainChain.end(); ++it_mainChain)
