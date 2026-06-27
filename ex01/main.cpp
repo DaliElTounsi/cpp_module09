@@ -1,5 +1,6 @@
 #include <iostream>
 #include "RPN.hpp"
+#include <exception>
 
 int main (int ac, char **av)
 {
