@@ -1,17 +1,20 @@
 #include <iostream>
-#include <cctype>
-#include <sstream>
-#include <vector>
-#include <deque>
-#include <climits>
-#include <string>
-
+#include <exception>
+#include "PmergeMe.hpp"
 
 
 int main(int ac, char **av)
 {
-    
 
-    
+    try
+    {
+        PmergeMe vect;
+        vect.run(ac, av);
+    }
+    catch (const std::exception& e)
+    {
+        std::cerr << e.what() << std::endl;
+        return 1;
+    }
     return 0;
 }

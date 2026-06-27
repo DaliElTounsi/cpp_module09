@@ -21,7 +21,10 @@ private:
 
     void parseArguments(int ac, char **av);
     void printBefore() const;
-    void debugSplitVector() const;
+
+    std::vector<int> sortVector(std::vector<int> input);
+    std::deque<int> sortDeque(std::deque<int> input);
+    std::vector<int> getInsertionOrder(int size) const;
 
 
 };
